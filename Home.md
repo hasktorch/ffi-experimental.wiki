@@ -56,7 +56,7 @@ Use garbage collection of GHC.
 
 # FAQ
 
-* [Junji] What does generated function's suffix mean? e.g. add_tts.
+* [Junji] What does generated function's suffix mean? e.g. tts of add_tts.
   * [Junji] 
 * [Junji] Is torch::Tensor the same as at::Tensor?
   * [Junji] Yes.
