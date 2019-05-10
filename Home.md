@@ -30,6 +30,20 @@ Use garbage collection of GHC.
 
 ## Update generated codes.
 
+```
+# Download libtorch-binary and generate 'Declarations.yaml'
+> pushd deps
+> ./get-deps.sh 
+> popd
+# Generate ffi-codes to output-direcotory.
+> stack exec codegen-exe
+# Check difference and copy the generated codes.
+> diff -r output/Aten ffi/src/Aten
+> cp -r output/Aten ffi/src/
+# Build and test
+> stack test ffi
+```
+
 ## Test
 
 # Files
