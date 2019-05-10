@@ -58,6 +58,6 @@ Use garbage collection of GHC.
   * [Junji] Yes.
 
 
-# Policy to update this document.
+# Policy
 
 Please feel free to write this document.
