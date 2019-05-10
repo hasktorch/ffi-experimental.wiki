@@ -38,7 +38,7 @@ Unmanaged codes uses ['Ptr'-type](http://hackage.haskell.org/package/base-4.12.0
 
 Managed codes uses ['ForeignPtr'-type](http://hackage.haskell.org/package/base-4.12.0.0/docs/Foreign-ForeignPtr.html) which is managed by GHC.
 
-To convert unmanaged codes to managed codes, c++'s object have to be a instance of CppObject-type-class.
+To convert unmanaged codes to managed codes, c++'s object have to be a instance of CppObject-type-class and managed codes is wrapped by cast of Castable-type-calss. You can see details of cast in 'ffi/src/Aten/Cast.hs'.
 
 ```
 class CppObject a where
@@ -51,6 +51,14 @@ class Castable a b where
 instance (CppObject a) => Castable (ForeignPtr a) (Ptr a) where
   cast x f = withForeignPtr x f
   uncast x f = fromPtr x >>= f
+
+cast0 :: (Castable a ca) => (IO ca) -> IO a
+cast0 f = f >>= \ca -> uncast ca return
+
+cast1 :: (Castable a ca, Castable y cy)
+       => (ca -> IO cy) -> a -> IO y
+cast1 f a = cast a $ \ca -> f ca >>= \cy -> uncast cy return
+...
 ```
 
 ## Support tuple-type of c++
