@@ -30,6 +30,8 @@ Benchmark potential template haskell overhead vs. code generating C wrappers for
 Original inline-c-cpp does not support namespace and template of c++.
 To support namespace and template of c++, we use [modified inline-c-cpp](https://github.com/hasktorch/inline-c). See [this PR](https://github.com/fpco/inline-c/pull/83).
 
+## Mapping of data-types
+
 ## Memory Management
 
 Use garbage collection of GHC.
