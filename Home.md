@@ -83,6 +83,7 @@ cast1 f a = cast a $ \ca -> f ca >>= \cy -> uncast cy return
 * CircleCI
 * Ubuntu18.04
 * stack
+* Use pined [libtorch-binary](https://github.com/hasktorch/libtorch-binary-for-ci/releases)
 
 ## Update generated codes.
 
