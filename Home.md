@@ -52,6 +52,8 @@ Use garbage collection of GHC.
 
 # Issues
 
+* Integrate this ffi to hasktorch/hasktorch.
+
 # FAQ
 
 * [Junji] Is torch::Tensor the same as at::Tensor?
