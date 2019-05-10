@@ -32,6 +32,10 @@ To support namespace and template of c++, we use [modified inline-c-cpp](https:/
 
 ## Mapping of data-types
 
+### Mapping of arguments-type
+
+### Mapping of return-type
+
 ## Memory Management
 
 Use garbage collection of GHC.
