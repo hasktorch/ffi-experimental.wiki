@@ -71,4 +71,4 @@ Use garbage collection of GHC.
 
 # Policy
 
-Please feel free to write this document.
+Please feel free to update this document and add FAQ.
