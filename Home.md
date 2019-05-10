@@ -33,6 +33,25 @@ To support namespace and template of c++, we use [modified inline-c-cpp](https:/
 ## Memory Management
 
 Use garbage collection of GHC.
+Generated ffi-codes have unmanaged codes('ffi/src/Aten/Unmanaged/*') and managed codes('ffi/src/Aten/Managed/*').
+Unmanaged codes uses ['Ptr'-type](http://hackage.haskell.org/package/base-4.12.0.0/docs/Foreign-Ptr.html) which is the same as c/c++'s raw-pointer.
+
+Managed codes uses ['ForeignPtr'-type](http://hackage.haskell.org/package/base-4.12.0.0/docs/Foreign-ForeignPtr.html) which is managed by GHC.
+
+To convert unmanaged codes to managed codes, c++'s object have to be a instance of CppObject-type-class.
+
+```
+class CppObject a where
+  fromPtr :: Ptr a -> IO (ForeignPtr a)
+
+class Castable a b where
+  cast   :: a -> (b -> IO r) -> IO r
+  uncast :: b -> (a -> IO r) -> IO r
+
+instance (CppObject a) => Castable (ForeignPtr a) (Ptr a) where
+  cast x f = withForeignPtr x f
+  uncast x f = fromPtr x >>= f
+```
 
 ## Support tuple-type of c++
 
