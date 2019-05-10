@@ -34,6 +34,8 @@ To support namespace and template of c++, we use [modified inline-c-cpp](https:/
 
 Use garbage collection of GHC.
 
+## Support tuple-type of c++
+
 # Operations
 
 ## Development Environment
