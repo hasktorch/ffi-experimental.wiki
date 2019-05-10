@@ -31,6 +31,16 @@ Use garbage collection of GHC.
 
 # Operations
 
+## Development Environment
+
+* For now, I(Junji) use stack.
+
+## CI Environment
+
+* CircleCI
+* Ubuntu18.04
+* stack
+
 ## Update generated codes.
 
 ```
