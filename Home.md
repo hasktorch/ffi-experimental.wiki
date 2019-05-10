@@ -70,7 +70,7 @@ Use garbage collection of GHC.
 # FAQ
 
 * [Junji] What does generated function's suffix mean? e.g. tts of add_tts.
-  * [Junji] 
+  * [Junji] c++ supports [overload](https://en.wikipedia.org/wiki/Function_overloading). The overload Haskell does not support it. So the suffix prevents haskell to conflict the names of function.
 * [Junji] Is torch::Tensor the same as at::Tensor?
   * [Junji] Yes.
 
