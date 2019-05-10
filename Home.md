@@ -22,7 +22,7 @@ Use garbage collection of GHC.
 
 # Oprations
 
-## How to update generated codes.
+## Update generated codes.
 
 ## Test
 
