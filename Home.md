@@ -13,6 +13,12 @@ Use generated 'Declarations.yaml' spec instead of header parsing for code genera
 ## The method of connecting c++-API of libtorch to haskell
 
 Use inline-c-cpp functionality to bind the C++ API instead of the C API. 
+inline-c-cpp generates cpp-codes and haskell-codes at compilation time.
+To generate the codes, it uses template-haskell.
+
+Technically, symbols of cpp-codes are wrapped by 'extern "C"'.
+See [How to mix C and C++](https://isocpp.org/wiki/faq/mixing-c-and-cpp).
+The generated haskell-codes use [FFI](https://wiki.haskell.org/Foreign_Function_Interface).
 
 Benchmark potential template haskell overhead vs. code generating C wrappers for C++ functions.
 
@@ -20,11 +26,13 @@ Benchmark potential template haskell overhead vs. code generating C wrappers for
 
 Use garbage collection of GHC.
 
-# Oprations
+# Operations
 
 ## Update generated codes.
 
 ## Test
+
+# Files
 
 # Notes
 
