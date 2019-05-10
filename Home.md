@@ -29,7 +29,7 @@ See [How to mix C and C++](https://isocpp.org/wiki/faq/mixing-c-and-cpp).
 The generated haskell-codes use [FFI](https://wiki.haskell.org/Foreign_Function_Interface).
 
 Original inline-c-cpp does not support namespace and template of c++.
-To support namespace and template of c++, we use [modified inline-c-cpp](https://github.com/hasktorch/inline-c). See [this PR](https://github.com/fpco/inline-c/pull/83).
+To support namespace and template of c++, we use [modified inline-c-cpp](https://github.com/hasktorch/inline-c). See [this PR](https://github.com/fpco/inline-c/pull/83). 
 
 ## Mapping of data-types
 
@@ -57,7 +57,14 @@ at::Tensor* ones_for_haskell(){
 
 ### Mapping of arguments-type
 
+c-lang's data is passed to function-argument directly.
+c++'s object is passed to function-argument by using object-pointer.
+
 ### Mapping of return-type
+
+???
+In end of function-call, c-lang's data returns by value.
+c++'s object returns by object-pointer with new.
 
 ## Memory Management
 
