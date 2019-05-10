@@ -4,9 +4,11 @@ Welcome to the ffi-experimental wiki!
 
 # Approach
 
-## How to update ffi-codes by using pytorch's yaml(Declarations.yaml)
-
 ## Memory Management
+
+# Oprations
+
+## How to update ffi-codes by using pytorch's yaml(Declarations.yaml)
 
 # Notes
 
