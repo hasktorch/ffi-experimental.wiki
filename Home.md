@@ -8,7 +8,7 @@ Experimental work on next-gen ffi bindings into the c++ libtorch library in prep
 
 ## Support almost all libtorch-API
 
-There is a plan becoming Declarations.yaml to be the single, externally visible API.
+There is a plan that Declarations.yaml becomes the single, externally visible API.
 See this [issue](https://github.com/pytorch/pytorch/issues/12562).
 
 Use generated 'Declarations.yaml' spec instead of header parsing for code generation.
