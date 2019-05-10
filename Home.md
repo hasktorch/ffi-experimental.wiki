@@ -34,9 +34,9 @@ To support namespace and template of c++, we use [modified inline-c-cpp](https:/
 
 Use garbage collection of GHC.
 Generated ffi-codes have unmanaged codes('ffi/src/Aten/Unmanaged/*') and managed codes('ffi/src/Aten/Managed/*').
-Unmanaged codes uses ['Ptr'-type](http://hackage.haskell.org/package/base-4.12.0.0/docs/Foreign-Ptr.html) which is the same as c/c++'s raw-pointer.
+Unmanaged codes use ['Ptr'-type](http://hackage.haskell.org/package/base-4.12.0.0/docs/Foreign-Ptr.html) which is the same as c/c++'s raw-pointer.
 
-Managed codes uses ['ForeignPtr'-type](http://hackage.haskell.org/package/base-4.12.0.0/docs/Foreign-ForeignPtr.html) which is managed by GHC.
+Managed codes use ['ForeignPtr'-type](http://hackage.haskell.org/package/base-4.12.0.0/docs/Foreign-ForeignPtr.html) which is managed by GHC.
 
 To convert unmanaged codes to managed codes, c++'s object have to be a instance of CppObject-type-class and managed codes is wrapped by cast of Castable-type-calss. You can see details of cast in 'ffi/src/Aten/Cast.hs'.
 
