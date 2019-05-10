@@ -57,6 +57,10 @@ Use garbage collection of GHC.
 * [Junji] Is torch::Tensor the same as at::Tensor?
   * [Junji] Yes.
 
+# References
+
+* https://pytorch.org/cppdocs/
+
 
 # Policy
 
