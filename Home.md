@@ -28,12 +28,32 @@ Technically, symbols of c++-codes are wrapped by 'extern "C"'.
 See [How to mix C and C++](https://isocpp.org/wiki/faq/mixing-c-and-cpp).
 The generated haskell-codes use [FFI](https://wiki.haskell.org/Foreign_Function_Interface).
 
-Benchmark potential template haskell overhead vs. code generating C wrappers for C++ functions.
-
 Original inline-c-cpp does not support namespace and template of c++.
 To support namespace and template of c++, we use [modified inline-c-cpp](https://github.com/hasktorch/inline-c). See [this PR](https://github.com/fpco/inline-c/pull/83).
 
 ## Mapping of data-types
+
+C++ has 2 memory models. One is heap. Another is stack.
+libtorch functions return stack's object.
+But object on stack is deleted, when the calling function returns. 
+For example, see below, "Tensor a" on stack is deleted, when test() returns.
+
+```
+void test(){
+  at::Tensor a = at::ones({2, 2}, at::kInt);
+  at::Tensor b = at::randn({2, 2});
+  auto c = a + b.to(at::kInt);
+}
+```
+
+So this ffi places object on heap not to deleted by using new.
+
+```
+at::Tensor* ones_for_haskell(){
+  at::Tensor a = at::ones({2, 2}, at::kInt);
+  return new at::Tensor(a);
+}
+```
 
 ### Mapping of arguments-type
 
@@ -71,6 +91,8 @@ cast1 f a = cast a $ \ca -> f ca >>= \cy -> uncast cy return
 ```
 
 ## Support tuple-type of c++
+
+## Support operators of c++
 
 # Operations
 
