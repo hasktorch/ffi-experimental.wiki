@@ -12,7 +12,7 @@ Use generated 'Declarations.yaml' spec instead of header parsing for code genera
 
 ## The method of connecting c++-API of libtorch to haskell
 
-Use inline-cpp functionality to bind the C++ API instead of the C API. 
+Use inline-c-cpp functionality to bind the C++ API instead of the C API. 
 
 Benchmark potential template haskell overhead vs. code generating C wrappers for C++ functions.
 
