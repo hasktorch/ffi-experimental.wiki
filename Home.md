@@ -24,8 +24,8 @@ Experimental work on next-gen ffi bindings into the c++ libtorch library in prep
 
 # FAQ
 
-* Is torch::Tensor the same as at::Tensor?
-  * Yes.
+* [Junji] Is torch::Tensor the same as at::Tensor?
+  * [Junji] Yes.
 
 
 # Policy to update this document.
