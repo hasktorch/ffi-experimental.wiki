@@ -6,9 +6,15 @@ Experimental work on next-gen ffi bindings into the c++ libtorch library in prep
 
 # Approach
 
-* Use generated 'Declarations.yaml' spec instead of header parsing for code generation.
-* Try inline-cpp functionality to bind the C++ API instead of the C API. Benchmark potential template haskell overhead vs. code generating C wrappers for C++ functions.
-* 
+## How to cover almost all libtorch-API
+
+Use generated 'Declarations.yaml' spec instead of header parsing for code generation.
+
+## How to connect c++-API of libtorch to haskell
+
+Use inline-cpp functionality to bind the C++ API instead of the C API. 
+
+Benchmark potential template haskell overhead vs. code generating C wrappers for C++ functions.
 
 ## Memory Management
 
