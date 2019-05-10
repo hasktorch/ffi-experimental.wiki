@@ -109,6 +109,8 @@ cast1 f a = cast a $ \ca -> f ca >>= \cy -> uncast cy return
   * c++ supports [overload](https://en.wikipedia.org/wiki/Function_overloading). Haskell does not support it. We use the suffix not to conflict the names of function on Haskell.
 * Is torch::Tensor the same as at::Tensor?
   * Yes.
+* Why not use fficxx.
+  * fficxx does not support mananaged codes using ForeignPtr.
 
 # References
 
