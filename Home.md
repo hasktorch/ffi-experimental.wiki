@@ -40,7 +40,7 @@ Use garbage collection of GHC.
 
 ## Development Environment
 
-* For now, I(Junji) use stack.
+* For now, use stack. (To use cabal-v2, update shell.nix and cabal.project)
 
 ## CI Environment
 
@@ -76,10 +76,10 @@ Use garbage collection of GHC.
 
 # FAQ
 
-* [Junji] What does generated function's suffix mean? e.g. tts of add_tts.
-  * [Junji] c++ supports [overload](https://en.wikipedia.org/wiki/Function_overloading). Haskell does not support it. We use the suffix not to conflict the names of function on Haskell.
-* [Junji] Is torch::Tensor the same as at::Tensor?
-  * [Junji] Yes.
+* What does generated function's suffix mean? e.g. tts of add_tts.
+  * c++ supports [overload](https://en.wikipedia.org/wiki/Function_overloading). Haskell does not support it. We use the suffix not to conflict the names of function on Haskell.
+* Is torch::Tensor the same as at::Tensor?
+  * Yes.
 
 # References
 
