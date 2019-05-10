@@ -115,6 +115,8 @@ cast1 f a = cast a $ \ca -> f ca >>= \cy -> uncast cy return
 # References
 
 * https://pytorch.org/cppdocs/
+* https://github.com/fpco/inline-c
+* https://github.com/wavewave/fficxx
 
 
 # Policy
