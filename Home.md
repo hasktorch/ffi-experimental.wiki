@@ -108,6 +108,8 @@ cast1 f a = cast a $ \ca -> f ca >>= \cy -> uncast cy return
 
 ## Support operators of c++
 
+## Error Handling
+
 # Operations
 
 ## Development Environment
