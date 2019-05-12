@@ -33,7 +33,7 @@ To support namespace and template of c++, we use [modified inline-c-cpp](https:/
 
 ## Mapping of data-types
 
-C++ has 2 memory models. One is heap. Another is stack.
+C++ has [2 memory models](https://cpp.tech-academy.co.uk/memory-layout/). One is heap. Another is stack.
 libtorch functions return stack's object.
 But object on stack is deleted, when the calling function returns. 
 For example, see below, "Tensor a" on stack is deleted, when test() returns.
