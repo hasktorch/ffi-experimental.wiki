@@ -110,6 +110,8 @@ cast1 f a = cast a $ \ca -> f ca >>= \cy -> uncast cy return
 
 ## Error Handling
 
+When c++-function of libtorch fail, throw exception.
+
 # Operations
 
 ## Development Environment
