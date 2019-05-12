@@ -35,8 +35,8 @@ To support namespace and template of c++, we use [modified inline-c-cpp](https:/
 
 C++ has [2 memory models](https://cpp.tech-academy.co.uk/memory-layout/). One is heap. Another is stack.
 libtorch functions return stack's object.
-But object on stack is deleted, when the function using the object returns. 
-For example, see below, "Tensor a" on stack is deleted, when test() returns.
+When the function using the object of local variable returns, the object on stack is deleted,  
+For example, see below,  when test() returns, "Tensor a" on stack is deleted.
 
 ```
 void test(){
@@ -46,7 +46,7 @@ void test(){
 }
 ```
 
-So this ffi places object on heap not to deleted by using new.
+So this ffi puts it on the heap using new so that it is not deleted.
 
 ```
 at::Tensor* ones_for_haskell(){
