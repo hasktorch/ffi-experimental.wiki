@@ -143,7 +143,13 @@ When c++-function of libtorch fail, throw exception.
 
 ## Test
 
+### Memory leak
 
+See [MemorySpec.hs](https://github.com/hasktorch/ffi-experimental/blob/master/ffi/test/MemorySpec.hs).
+
+### Basic Test of Aten to use this ffi.
+
+See [BasicTest.hs](https://github.com/hasktorch/ffi-experimental/blob/master/ffi/test/BasicSpec.hs).
 
 # Files
 
