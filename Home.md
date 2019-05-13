@@ -4,9 +4,12 @@ Welcome to the ffi-experimental wiki!
 
 Experimental work on next-gen ffi bindings into the c++ libtorch library in preparation for 0.0.2 which targets the 1.0 backend.
 
-pytorch-project provides [prebuild-binaries of c++ libtorch library](https://pytorch.org/).
+pytorch-project provides [prebuild-binaries of c++ libtorch library on official page](https://pytorch.org/) and debian-package for ubuntu.
 By using the reliable binaries, we can start running haskell-programs on various environments quickly.
 (Complation of c++ libtorch for CUDA takes long time.)
+
+The development of pytorch-project is very fast, then the API is changed frequently.
+So it is difficult to keep maintenance of haskell's API for it manually.
 
 # Approach
 
