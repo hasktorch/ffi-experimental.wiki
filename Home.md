@@ -179,6 +179,8 @@ See [BasicTest.hs](https://github.com/hasktorch/ffi-experimental/blob/master/ffi
   * fficxx does not support mananaged codes using ForeignPtr.
 * What are `native_functions.yaml` and `nn.yaml`?
   * These files is used to generate `Declarations.yaml`. 
+* What is the difference between c-API and c ++-API?
+  *  
 
 # References
 
