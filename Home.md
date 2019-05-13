@@ -176,6 +176,8 @@ See [BasicTest.hs](https://github.com/hasktorch/ffi-experimental/blob/master/ffi
   * Yes.
 * Why not use fficxx?
   * fficxx does not support mananaged codes using ForeignPtr.
+* What are `native_functions.yaml` and `nn.yaml`?
+  * These files is used to generate `Declarations.yaml`. 
 
 # References
 
