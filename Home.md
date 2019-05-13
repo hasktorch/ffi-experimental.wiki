@@ -13,7 +13,7 @@ So it is difficult to keep maintenance of haskell's API for it manually.
 
 # Approach
 
-## Support almost all libtorch-API
+## Support almost all libtorch-API automatically
 
 There is a plan that `Declarations.yaml` becomes the single, externally visible API.
 See this [issue](https://github.com/pytorch/pytorch/issues/12562).
