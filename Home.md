@@ -179,8 +179,6 @@ See [MemorySpec.hs](https://github.com/hasktorch/ffi-experimental/blob/master/ff
 
 See [BasicTest.hs](https://github.com/hasktorch/ffi-experimental/blob/master/ffi/test/BasicSpec.hs).
 
-# Files
-
 # Notes
 
 * Prebuild libtorch uses [old ABI of gcc to maintain backwards compatibility](https://gcc.gnu.org/onlinedocs/libstdc++/manual/using_dual_abi.html). Pass `-D_GLIBCXX_USE_CXX11_ABI=0` to gcc.
