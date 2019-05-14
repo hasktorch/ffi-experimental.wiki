@@ -113,6 +113,23 @@ cast1 f a = cast a $ \ca -> f ca >>= \cy -> uncast cy return
 
 ## Support tuple-type of c++
 
+c++'s tuple becomes CppTuple2-instance to access each data on the tuple.
+The example is below.
+
+```
+class CppTuple2 m where
+  type A m
+  type B m
+  get0 :: m -> IO (A m)
+  get1 :: m -> IO (B m)
+
+instance CppTuple2 (Ptr (Tensor,Tensor)) where
+  type A (Ptr (Tensor,Tensor)) = Ptr Tensor
+  type B (Ptr (Tensor,Tensor)) = Ptr Tensor
+  get0 v = [C.throwBlock| at::Tensor* { return new at::Tensor(std::get<0>(*$(std::tuple<at::Tensor,at::Tensor>* v)));}|]
+  get1 v = [C.throwBlock| at::Tensor* { return new at::Tensor(std::get<1>(*$(std::tuple<at::Tensor,at::Tensor>* v)));}|]
+```
+
 ## Support operators of c++
 
 ## Error Handling
