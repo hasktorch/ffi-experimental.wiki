@@ -171,6 +171,7 @@ See [BasicTest.hs](https://github.com/hasktorch/ffi-experimental/blob/master/ffi
   * The at::Tensor class in ATen is not differentiable by default. To add the differentiability of tensors the autograd API provides, we must use tensor factory functions from the torch:: namespace instead of the at namespace. 
   * For now, this ffi only uses tensor factory functions from the at:: namespace.
   * We will add factory functions from the torch:: namespace.
+* Make a script uploading pined libtorch-binaries for all environments and conditions(linux, mac and win).
 
 # FAQ
 
@@ -183,7 +184,6 @@ See [BasicTest.hs](https://github.com/hasktorch/ffi-experimental/blob/master/ffi
 * What are `native_functions.yaml` and `nn.yaml`?
   * These files is used to generate `Declarations.yaml`. 
 * What is the difference between c-API and c++-API?
-  *  
 
 # References
 
