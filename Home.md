@@ -77,7 +77,6 @@ c++'s object is passed to function-argument by using object-pointer.
 
 ### Mapping of return-type
 
-???
 In end of function-call, c-lang's data returns by value.
 c++'s object returns by object-pointer with new.
 
