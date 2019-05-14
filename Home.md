@@ -132,6 +132,10 @@ instance CppTuple2 (Ptr (Tensor,Tensor)) where
 
 ## Support operators of c++
 
+c++ operators are mapped to haskell's functions like [python's one](https://docs.python.org/3/library/operator.html).
+For example, `operator+=` is assigned to `_iadd_`.
+The details of the mapping is [this code](https://github.com/hasktorch/ffi-experimental/blob/master/codegen/src/RenderCommon.hs#L260-L268).
+
 ## Error Handling
 
 When c++-function of libtorch fail, throw exception.
