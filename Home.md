@@ -186,11 +186,11 @@ See [BasicTest.hs](https://github.com/hasktorch/ffi-experimental/blob/master/ffi
 # Issues
 
 * Integrate this ffi to hasktorch/hasktorch.
-* Support autograd of libtorch on this ffi.
+* (Resolved)Support autograd of libtorch on this ffi.
   * The at::Tensor class in ATen is not differentiable by default. To add the differentiability of tensors the autograd API provides, we must use tensor factory functions from the torch:: namespace instead of the at namespace. 
   * For now, this ffi only uses tensor factory functions from the at:: namespace.
   * We will add factory functions from the torch:: namespace.
-* Make a script uploading pined libtorch-binaries for all environments and conditions(linux, mac and win).
+* (Resolved)Make a script uploading pined libtorch-binaries for all environments and conditions(linux, mac and win).
 
 # FAQ
 
