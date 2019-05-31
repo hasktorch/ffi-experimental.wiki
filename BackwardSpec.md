@@ -14,7 +14,7 @@ The pseudo codes is blow.
 ```
 
 
-# The code of BackwardSpec with comments.
+# The code with comments.
 
 ```
 ...
