@@ -1,4 +1,3 @@
-# BackwardSpec
 
 BackwardSpec of `ffi-exerimental` tests ad of `libtorch` on haskell.
 The code is https://github.com/hasktorch/ffi-experimental/blob/master/ffi/test/BackwardSpec.hs#L86-L91.
