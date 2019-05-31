@@ -27,7 +27,7 @@ import qualified ATen.Managed.Native as A
 
 -- This module includes only factory methods for torch::namespace.
 import Torch.Managed.Native
--- There is the description below in https://pytorch.org/cppdocs/
+-- The following is written in https://pytorch.org/cppdocs/.
 --   The at::Tensor class in ATen is not differentiable by default. 
 --   To add the differentiability of tensors the autograd API provides, 
 --   you must use tensor factory functions from the torch:: namespace instead of the at namespace.
