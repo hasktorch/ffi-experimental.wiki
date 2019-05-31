@@ -7,8 +7,8 @@ The spec tests that partial differentiation(d c / d a_i) becomes 1.
 The pseudo codes is blow.
 
 ```
- a: A variable of 2x2 tensor. 
- b: A constant number of 2x2 tensor.
+ a: A variable of 2x2 tensor. It is initialized by 1. 
+ b: A variable of 2x2 tensor. It is initialized by random number.
  c = a + b
  d c / d a_i: Partial differentiation for each of `a`, `i` is a index.
  d c / d a_i always becomes 1.
@@ -18,12 +18,7 @@ The pseudo codes is blow.
 #
 
 ```
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE DataKinds #-}
-
--- This test does the same test as deps/pytorch/aten/src/ATen/test/basic.cpp
-
+...
 module BackwardSpec (spec) where
 
 import Test.Hspec
@@ -42,9 +37,16 @@ import ATen.Managed.Type.Extra
 import ATen.Managed.Type.IntArray
 import ATen.Managed.Type.Scalar
 import ATen.Managed.Type.Tuple
-import qualified ATen.Managed.Native as A
-import Torch.Managed.Native
 
+-- This module includes factory methods and other methods for at::namespace.
+import qualified ATen.Managed.Native as A
+
+-- This module includes only factory methods for torch::namespace.
+import Torch.Managed.Native
+-- There is the description below in https://pytorch.org/cppdocs/
+-- The at::Tensor class in ATen is not differentiable by default. To add the differentiability of tensors the autograd API provides, you must use tensor factory functions from the torch:: namespace instead of the at namespace. For example, while a tensor created with at::ones will not be differentiable, a tensor created with torch::ones will be.
+
+-- IntArray is a dimension of Tensor. 
 intArray :: [Int64] -> IO (ForeignPtr IntArray)
 intArray dims = do
   ary <- newIntArray
@@ -57,22 +59,37 @@ tensorList dims = do
   forM_ dims $ tensorList_push_back_t ary
   return ary
 
+-- ffi's function is a format ending with IO monad e.g. `a -> b -> IO c`.
+-- As it is difficult to combine ffi, 
+-- the code provides the following functions  `IO a -> IO b -> IO c` from ffi' function.
+ap1 fn a0  :: (b -> IO a) -> IO b -> IO a
 ap1 fn a0  = join $ fn <$> a0
+-- This is the same as follows.
+-- ap1 fn a0 = do
+--   a <- a0
+--   fn a
+
+ap1 fn a0  :: (b -> c -> IO a) -> IO b -> IO c-> IO a
 ap2 fn a0 a1  = join $ fn <$> a0 <*> a1
 ap3 fn a0 a1 a2  = join $ fn <$> a0 <*> a1 <*> a2
 ap4 fn a0 a1 a2 a3 = join $ fn <$> a0 <*> a1 <*> a2 <*> a3
 
+-- Take elements of tensor by index.
 at1 tensor i0 = tensor__at__l tensor i0
 at2 tensor i0 i1 = ap2 tensor__at__l (at1 tensor i0) (pure i1)
 at3 tensor i0 i1 i2 = ap2 tensor__at__l (at2 tensor i0 i1) (pure i2)
 
+-- Wrapper of factory method(e.g. ones, zeros of tensor-factory-method)
 new' fn dsize dtype = ap2 fn (intArray dsize) (options kCPU dtype)
+
+-- add_tts is a function of `Tensor + Tensor`. The last argument of `newScalar_d 1` is just default number.(I do not know what it is.)
+-- add_tss is a function of `Tensor + Scalar`.
 add' a b = join $ A.add_tts <$> pure a <*> pure b <*> newScalar_d 1
 addM' a b = join $ A.add_tts <$> a <*> b <*> newScalar_d 1
 add_s' a b = join $ A.add_tss <$> pure a <*> pure b <*> newScalar_d 1
 addM_s' a b = join $ A.add_tss <$> a <*> b <*> newScalar_d 1
 
-
+-- tensorOptions_requires_grad_b sets a flag of calculating gradient.
 options :: DeviceType -> ScalarType -> IO (ForeignPtr TensorOptions)
 options dtype stype = ap2 tensorOptions_requires_grad_b (ap2 tensorOptions_dtype_s (device_D dtype) (pure stype)) (pure 1)
 
@@ -103,6 +120,7 @@ spec = forM_ [
       forM_ [0..1] $ \j ->
         at2 c i j >>= tensor_item_double >>= print
     tensor_print c
+    -- 
     tensor_backward c
     a' <- tensor_grad a
     print "--a'--"
