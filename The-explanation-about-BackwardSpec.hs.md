@@ -3,15 +3,15 @@
 BackwardSpec of `ffi-exerimental` tests ad of `libtorch` on haskell.
 The code is https://github.com/hasktorch/ffi-experimental/blob/master/ffi/test/BackwardSpec.hs#L86-L91.
 
-The spec tests that partial differentiation(d c / d a_i) becomes 1.
+The spec tests that partial differentiation(d c_i / d a_i) becomes 1.
 The pseudo codes is blow.
 
 ```
  a: A variable of 2x2 tensor. It is initialized by 1. 
  b: A variable of 2x2 tensor. It is initialized by random number.
  c = a + b
- d c / d a_i: Partial differentiation for each of `a`, `i` is a index.
- d c / d a_i always becomes 1.
+ d c_i / d a_i: Partial differentiation for each of `a`, `i` is a index.
+ d c_i / d a_i always becomes 1.
 ```
 
 
