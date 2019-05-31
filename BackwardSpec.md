@@ -28,7 +28,11 @@ import qualified ATen.Managed.Native as A
 -- This module includes only factory methods for torch::namespace.
 import Torch.Managed.Native
 -- There is the description below in https://pytorch.org/cppdocs/
--- The at::Tensor class in ATen is not differentiable by default. To add the differentiability of tensors the autograd API provides, you must use tensor factory functions from the torch:: namespace instead of the at namespace. For example, while a tensor created with at::ones will not be differentiable, a tensor created with torch::ones will be.
+--   The at::Tensor class in ATen is not differentiable by default. 
+--   To add the differentiability of tensors the autograd API provides, 
+--   you must use tensor factory functions from the torch:: namespace instead of the at namespace.
+--   For example, while a tensor created with at::ones will not be differentiable, 
+--   a tensor created with torch::ones will be.
 
 -- IntArray is a dimension of Tensor. 
 intArray :: [Int64] -> IO (ForeignPtr IntArray)
@@ -39,9 +43,12 @@ intArray dims = do
 
 ...
 
--- ffi's function uses arguments without IO monad and return-value with IO monad e.g. `a -> b -> IO c`.
+-- ffi's function uses arguments without IO monad and return-value 
+-- with IO monad e.g. `a -> b -> IO c`.
 -- As it is difficult to combine ffi sometime, 
--- The following functions provides the function of having IO monad' arguments (e.g.`IO a -> IO b -> IO c`) from ffi's function(e.g.`a -> b -> IO c`) .
+-- The following functions provides 
+--  the function of having IO monad' arguments (e.g.`IO a -> IO b -> IO c`) 
+--  from ffi's function (e.g.`a -> b -> IO c`).
 ap1 fn a0  :: (b -> IO a) -> IO b -> IO a
 ap1 fn a0  = join $ fn <$> a0
 -- This is the same as follows.
@@ -62,7 +69,8 @@ at3 tensor i0 i1 i2 = ap2 tensor__at__l (at2 tensor i0 i1) (pure i2)
 -- Wrapper of factory method(e.g. ones, zeros of tensor-factory-method)
 new' fn dsize dtype = ap2 fn (intArray dsize) (options kCPU dtype)
 
--- add_tts is a function of `Tensor + Tensor`. The last argument of `newScalar_d 1` is just default number.(I do not know what it is.)
+-- add_tts is a function of `Tensor + Tensor`. 
+-- The last argument of `newScalar_d 1` is just default number.(I do not know what it is.)
 -- add_tss is a function of `Tensor + Scalar`.
 add' a b :: ForeignPtr Tensor -> ForeignPtr Tensor -> IO (ForeignPtr Tensor)
 add' a b = join $ A.add_tts <$> pure a <*> pure b <*> newScalar_d 1
