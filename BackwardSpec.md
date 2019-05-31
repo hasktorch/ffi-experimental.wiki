@@ -45,7 +45,7 @@ tensorList dims = do
 
 -- ffi's function is a format ending with IO monad e.g. `a -> b -> IO c`.
 -- As it is difficult to combine ffi, 
--- the code provides the following functions  `IO a -> IO b -> IO c` from ffi' function.
+-- the code provides the following functions  `IO a -> IO b -> IO c` from ffi's function.
 ap1 fn a0  :: (b -> IO a) -> IO b -> IO a
 ap1 fn a0  = join $ fn <$> a0
 -- This is the same as follows.
