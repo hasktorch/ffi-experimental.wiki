@@ -1,4 +1,4 @@
-# Preface
+# BackwardSpec
 
 BackwardSpec of `ffi-exerimental` tests ad of `libtorch` on haskell.
 The code is https://github.com/hasktorch/ffi-experimental/blob/master/ffi/test/BackwardSpec.hs#L86-L91.
@@ -15,7 +15,7 @@ The pseudo codes is blow.
 ```
 
 
-#
+# The code of BackwardSpec with comments.
 
 ```
 ...
@@ -128,3 +128,7 @@ spec = forM_ [
       forM_ [0..1] $ \j ->
         (at2 a' i j >>= tensor_item_double) `shouldReturn` 1
 ```
+
+# FAQ
+
+* 
