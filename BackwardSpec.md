@@ -22,10 +22,10 @@ module BackwardSpec (spec) where
 
 ...
 
--- This module includes factory methods and other methods for at::namespace.
+-- This module(ATen.Managed.Native) includes factory methods and other methods for at::namespace.
 import qualified ATen.Managed.Native as A
 
--- This module includes only factory methods for torch::namespace.
+-- This module(Torch.Managed.Native) includes only factory methods for torch::namespace.
 import Torch.Managed.Native
 -- The following is written in https://pytorch.org/cppdocs/.
 --   The at::Tensor class in ATen is not differentiable by default. 
