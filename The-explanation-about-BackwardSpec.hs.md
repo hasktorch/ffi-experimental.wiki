@@ -1,3 +1,20 @@
+# Preface
+
+BackwardSpec of `ffi-exerimental` tests ad of `libtorch` on haskell.
+The code is https://github.com/hasktorch/ffi-experimental/blob/master/ffi/test/BackwardSpec.hs#L86-L91.
+
+The spec tests that partial differentiation becomes 1.
+The pseudo codes is blow.
+
+```
+ a: A variable of 2x2 tensor. 
+ b: A constant number of 2x2 tensor.
+ c = a + b
+ d c / d a_i = 1 : Partial differentiation for each of `a`, `i` is a index.
+```
+
+
+#
 
 ```
 {-# LANGUAGE ScopedTypeVariables #-}
