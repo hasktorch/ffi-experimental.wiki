@@ -10,7 +10,7 @@ The pseudo codes is blow.
  b: A variable of 2x2 tensor. It is initialized by random number.
  c = a + b
  d c_i / d a_i: Partial differentiation for each of `a`, `i` is a index.
- d c_i / d a_i always becomes 1.
+ d c_i / d a_i becomes 1.
 ```
 
 
