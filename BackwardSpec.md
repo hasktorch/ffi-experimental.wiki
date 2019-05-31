@@ -37,11 +37,7 @@ intArray dims = do
   forM_ dims $ intArray_push_back_l ary
   return ary
 
-tensorList :: [ForeignPtr Tensor] -> IO (ForeignPtr TensorList)
-tensorList dims = do
-  ary <- newTensorList
-  forM_ dims $ tensorList_push_back_t ary
-  return ary
+...
 
 -- ffi's function is a format ending with IO monad e.g. `a -> b -> IO c`.
 -- As it is difficult to combine ffi, 
