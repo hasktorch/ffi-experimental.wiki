@@ -40,7 +40,7 @@ intArray dims = do
 ...
 
 -- ffi's function uses arguments without IO monad and return-value with IO monad e.g. `a -> b -> IO c`.
--- As it is difficult to combine ffi, 
+-- As it is difficult to combine ffi sometime, 
 -- The following functions provides the function of having IO monad' arguments (e.g.`IO a -> IO b -> IO c`) from ffi's function(e.g.`a -> b -> IO c`) .
 ap1 fn a0  :: (b -> IO a) -> IO b -> IO a
 ap1 fn a0  = join $ fn <$> a0
