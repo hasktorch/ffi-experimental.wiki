@@ -21,22 +21,7 @@ The pseudo codes is blow.
 ...
 module BackwardSpec (spec) where
 
-import Test.Hspec
-import Control.Exception.Safe
-import qualified Language.C.Inline.Cpp.Exceptions as C
-import Control.Monad (forM_,forM,join)
-import Data.Int
-import Foreign
-import ATen.Const
-import ATen.Type
-import ATen.Class
-import ATen.Managed.Type.TensorOptions
-import ATen.Managed.Type.Tensor
-import ATen.Managed.Type.TensorList
-import ATen.Managed.Type.Extra
-import ATen.Managed.Type.IntArray
-import ATen.Managed.Type.Scalar
-import ATen.Managed.Type.Tuple
+...
 
 -- This module includes factory methods and other methods for at::namespace.
 import qualified ATen.Managed.Native as A
