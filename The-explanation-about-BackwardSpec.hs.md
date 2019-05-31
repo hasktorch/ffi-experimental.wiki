@@ -84,9 +84,16 @@ new' fn dsize dtype = ap2 fn (intArray dsize) (options kCPU dtype)
 
 -- add_tts is a function of `Tensor + Tensor`. The last argument of `newScalar_d 1` is just default number.(I do not know what it is.)
 -- add_tss is a function of `Tensor + Scalar`.
+add' a b :: ForeignPtr Tensor -> ForeignPtr Tensor -> IO (ForeignPtr Tensor)
 add' a b = join $ A.add_tts <$> pure a <*> pure b <*> newScalar_d 1
+
+addM' a b :: IO (ForeignPtr Tensor) -> IO (ForeignPtr Tensor) -> IO (ForeignPtr Tensor)
 addM' a b = join $ A.add_tts <$> a <*> b <*> newScalar_d 1
+
+add_s' a b :: ForeignPtr Tensor -> ForeignPtr Scalar -> IO (ForeignPtr Tensor)
 add_s' a b = join $ A.add_tss <$> pure a <*> pure b <*> newScalar_d 1
+
+addM_s' a b :: IO (ForeignPtr Tensor) -> IO (ForeignPtr Scalar) -> IO (ForeignPtr Tensor)
 addM_s' a b = join $ A.add_tss <$> a <*> b <*> newScalar_d 1
 
 -- tensorOptions_requires_grad_b sets a flag of calculating gradient.
@@ -98,11 +105,20 @@ spec = forM_ [
   (kFloat,"float"),
   (kDouble,"double")
   ] $ \(dtype,dtype_str) -> describe ("BasicSpec:" <> dtype_str) $ do
+--   This test of haskell is the same as following c++'s code.
+--   {
 --        torch::Tensor a = torch::ones({2, 2}, torch::requires_grad());
 --        torch::Tensor b = torch::randn({2, 2});
 --        auto c = a + b;
+--        std::cout << a << std::endl;
+--        std::cout << b << std::endl;
+--        std::cout << c << std::endl;
 --        c.backward();
---        std::cout << a << std::endl << b << std::endl << c << std::endl;
+--        auto aa = a.grad();
+--        for(int i=0;i<2;i++)
+--          for(int j=0;j<2;j++)
+--            assert(aa[i][j]==1);
+--   }
   it "Backward" $ do
     a <- new' ones_lo [2,2] dtype
     print "--a--"
@@ -120,12 +136,14 @@ spec = forM_ [
       forM_ [0..1] $ \j ->
         at2 c i j >>= tensor_item_double >>= print
     tensor_print c
-    -- 
+    -- Run backward-calculation.
     tensor_backward c
+    -- Get gradient.
     a' <- tensor_grad a
     print "--a'--"
     forM_ [0..1] $ \i ->
       forM_ [0..1] $ \j ->
+        -- Verify the gradient values are all 1.
         (at2 a' i j >>= tensor_item_double) `shouldReturn` 1
 ```
 
