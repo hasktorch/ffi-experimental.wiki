@@ -6,7 +6,7 @@ Try following steps.
 1. open colaboratory
 2. change runtime to GPU.
 3. run following codes.
-4. run `!cabal new-repl hasktorch`
+
 ```
 import sys
 import os 
@@ -28,6 +28,8 @@ sys.path.append('/root/.local/bin')
 ```
 
 # Repl
+
+When you run `!cabal new-repl hasktorch`, ghci's prompt is opened.
 
 
 
