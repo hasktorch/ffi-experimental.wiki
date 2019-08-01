@@ -29,7 +29,8 @@ sys.path.append('/root/.local/bin')
 
 # Repl
 
-When you run `!cabal new-repl hasktorch`, ghci's prompt is opened.
+When you run `!cabal new-repl hasktorch`, ghci's prompt is opened. 
+Try some haskell codes.
 
 ```
 > !cabal new-repl hasktorch
