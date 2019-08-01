@@ -27,8 +27,7 @@ sys.path.append('/root/.local/bin')
 !./setup-cabal.sh
 !cabal new-update
 !cabal new-install hspec-discover
-!cabal new-build all  --write-ghc-environment-files=always
-!cabal new-test all--write-ghc-environment-files=always
+!cabal new-build all
 ```
 
 # 
