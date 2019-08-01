@@ -20,13 +20,12 @@ os.chdir('ffi-experimental')
 sys.path.append('/root/.local/bin')
 
 !sudo apt -y --allow-downgrades --allow-remove-essential --allow-change-held-packages install locales software-properties-common apt-transport-https
-!sudo add-apt-repository ppa:hvr/ghc
+!sudo add-apt-repository -y ppa:hvr/ghc
 !sudo apt-get update -qq && apt-get -y --allow-downgrades --allow-remove-essential --allow-change-held-packages install build-essential zlib1g-dev liblapack-dev libblas-dev ghc-8.6.5 cabal-install-head devscripts
 
 !cd deps ; ./get-deps.sh -a cu100 -c 
 !./setup-cabal.sh
 !cabal new-update
-!cabal new-install hspec-discover
 !cabal new-build all
 ```
 
