@@ -6,7 +6,7 @@ Try following steps.
 1. open colaboratory
 2. change runtime to GPU.
 3. run following codes.
-
+4. wait 15 minutes.
 ```
 import sys
 import os 
@@ -61,3 +61,7 @@ Tensor Double [8] [ 0.0000,  1.0000   ,  2.0000   ,  3.0000   ,  4.0000   ,  5.0
 *Torch> toCPU(tc*tc)
 Tensor Double [8] [ 0.0000,  1.0000   ,  4.0000   ,  9.0000   ,  16.0000   ,  25.0000   ,  36.0000   ,  49.0000   ]
 ```
+
+# Issues
+
+1. How do we draw some graphs?
