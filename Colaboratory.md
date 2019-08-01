@@ -1,3 +1,9 @@
+# Overview
+
+`ffi-experimental` runs with GPU(CUDA10).
+The setup takes 15 minutes.
+This recipe is useful to test some algorithms with GPU.
+
 # Setup
 
 You can use `ffi-experimental` on google-colaboratory.
